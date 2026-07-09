@@ -79,10 +79,10 @@ export function SidePanel({
 
   if (mode === "compose") {
     return (
-      <aside className="flex min-h-screen border-l-2 border-green-500 bg-[#061006] px-4 py-6 text-green-300 shadow-[-12px_0_24px_rgba(34,197,94,0.12)] lg:w-1/3">
+      <aside className="flex min-h-screen border-l-2 border-green-500 bg-[#061006] p-4 text-green-300 shadow-[-12px_0_24px_rgba(34,197,94,0.12)] lg:w-1/3">
         <form
           aria-label="Create post"
-          className="m-auto w-full max-w-xl border-2 border-green-500 bg-black/80 p-4 shadow-[0_0_26px_rgba(34,197,94,0.18)]"
+          className="flex min-h-full w-full flex-col border-2 border-green-500 bg-black/80 p-4 shadow-[0_0_26px_rgba(34,197,94,0.18)]"
           onKeyDown={handleComposeKeyDown}
           onSubmit={onSubmitPost}
         >
@@ -112,12 +112,12 @@ export function SidePanel({
             />
           </label>
 
-          <label className="mt-4 block">
+          <label className="mt-4 flex min-h-0 flex-1 flex-col">
             <span className="mb-2 block uppercase tracking-[0.16em] text-green-500">description</span>
             <textarea
               value={body}
               onChange={(event) => onBodyChange(event.target.value)}
-              className="min-h-72 w-full resize-none border border-green-700 bg-[#020402] px-3 py-2 text-green-300 outline-none focus:border-green-300"
+              className="min-h-72 w-full flex-1 resize-none border border-green-700 bg-[#020402] px-3 py-2 text-green-300 outline-none focus:border-green-300"
               required
             />
           </label>
