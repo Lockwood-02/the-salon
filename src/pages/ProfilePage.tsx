@@ -60,7 +60,7 @@ export function ProfilePage({
               joined        : {new Date(profile.created_at).toLocaleDateString()}
             </p>
             <p className="pt-3">
-              Type "posts" to view this account's posts, "back" to return home,
+              Type "posts" to view this account's posts, "back/close" to return home,
               "refresh" to reload, or "logout" to sign out.
             </p>
           </>

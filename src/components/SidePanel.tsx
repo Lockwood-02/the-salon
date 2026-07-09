@@ -132,7 +132,7 @@ export function SidePanel({
     >
       <div className="mb-4 border border-green-500 px-3 py-2">
         <p className="uppercase tracking-[0.2em]">{panelTitle}</p>
-        <p className="mt-1 text-xs text-green-500">Esc closes from the compose panel. Type "back" on the left terminal to close this view.</p>
+        <p className="mt-1 text-xs text-green-500">Esc closes from the compose panel. Type "back/close" on the left terminal to close this view.</p>
       </div>
 
       {mode === "feed" ? (

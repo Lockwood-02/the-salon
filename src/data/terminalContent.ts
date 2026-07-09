@@ -79,7 +79,7 @@ export const homeReplies: Record<string, string[]> = {
     "feed          - Open the public feed panel",
     "open [n]      - Open a feed/profile post by number",
     "logout        - Sign out of your account",
-    "back          - Close the active side panel",
+    "back/close    - Close the active side panel",
     "clear         - Clear terminal history",
   ],
   schema: [

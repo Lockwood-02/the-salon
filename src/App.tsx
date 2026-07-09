@@ -91,7 +91,7 @@ export default function App() {
     setAuthHistory(
       outputLines([
         `Entering ${mode === "login" ? "login" : "sign up"} terminal.`,
-        'Type "back" to return home.',
+        'Type "back/close" to return home.',
         `Enter ${authSteps[mode][0].label}.`,
       ]),
     );
@@ -143,7 +143,7 @@ export default function App() {
     setProfileHistory(
       outputLines([
         username ? `Entering @${username} profile terminal.` : "Entering profile terminal.",
-        'Type "back" to return home.',
+        'Type "back/close" to return home.',
       ]),
     );
     await loadProfile(username);
@@ -214,7 +214,7 @@ export default function App() {
       return;
     }
 
-    if (trimmedCommand === "back") {
+    if (trimmedCommand === "back" || trimmedCommand === "close") {
       if (sidePanelMode !== "closed") {
         setHomeHistory((currentHistory) => [
           ...currentHistory,
@@ -361,7 +361,7 @@ export default function App() {
       return;
     }
 
-    if (normalizedCommand === "back") {
+    if (normalizedCommand === "back" || normalizedCommand === "close") {
       setView("home");
       setCommand("");
       return;
@@ -434,7 +434,7 @@ export default function App() {
       return;
     }
 
-    if (trimmedCommand === "back") {
+    if (trimmedCommand === "back" || trimmedCommand === "close") {
       setView("home");
       setCommand("");
       return;
@@ -498,7 +498,7 @@ export default function App() {
       ...currentHistory,
       ...outputLines([
         `${trimmedCommand}: command not found`,
-        'Available profile commands: posts, back, refresh, logout, clear.',
+        'Available profile commands: posts, back, close, refresh, logout, clear.',
       ]),
     ]);
   }
