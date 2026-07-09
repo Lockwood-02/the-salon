@@ -183,6 +183,10 @@ export default function App() {
     commandInputRef.current?.focus();
   }
 
+  function returnToTerminal() {
+    commandInputRef.current?.focus();
+  }
+
   function openPost(post: Post) {
     setSelectedPost(post);
     setSidePanelMode("post");
@@ -265,7 +269,11 @@ export default function App() {
 
       setHomeHistory((currentHistory) => [
         ...currentHistory,
-        ...outputLines(["Compose panel opened.", "Tab moves title -> body -> save.", "Ctrl+S saves and posts."]),
+        ...outputLines([
+          "Compose panel opened.",
+          "Ctrl+S or Ctrl+Enter saves and posts.",
+          "Esc closes. Ctrl+L returns to the left terminal.",
+        ]),
       ]);
       openComposePanel();
       setCommand("");
@@ -593,6 +601,7 @@ export default function App() {
         onSubmitPost={handlePostSubmit}
         onSelectPost={openPost}
         onClose={closeSidePanel}
+        onReturnToTerminal={returnToTerminal}
       />
       </div>
     </main>
